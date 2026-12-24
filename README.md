@@ -20,7 +20,7 @@ The notebooks were written and run in Google Colab and are saved with their char
 - The other three use licensed data and cannot be rerun from here. For those you can check the code, the saved charts, and for MAC3 the result files in `mac3-factor-imputation/results/`.
 - There is no shared environment file. Each project README lists the packages its notebook imports.
 
-Python, pandas, NumPy, scikit-learn, XGBoost, CatBoost, SHAP, Optuna, statsmodels, SQL (SQLite, DuckDB), MongoDB Atlas, BeautifulSoup, Selenium, sentence-transformers, Ollama, the Gemini API, matplotlib.
+Python, pandas, NumPy, scikit-learn, XGBoost, CatBoost, SHAP, Optuna, statsmodels, SQL (SQLite, DuckDB), MongoDB Atlas, BeautifulSoup, Selenium, sentence-transformers, Ollama, matplotlib.
 
 ## Notes
 
