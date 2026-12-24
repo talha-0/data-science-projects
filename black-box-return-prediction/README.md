@@ -40,6 +40,23 @@ Quarterly Bloomberg risk factor data for US stocks from 1999 to 2025, supplied b
 
 One bad data point can create or hide a relationship. A mistyped price or a stock that jumps from pennies to dollars will move a Pearson correlation a long way, and a model trained on it learns the error. Anscombe showed the general problem in 1973 with four datasets that share the same correlation and look nothing alike. Checking the rank correlation and plotting the data catches it.
 
+## How to reproduce
+
+What you can check without the data:
+
+- Read the code in `building_the_black_box.ipynb`. Each part is labeled with its owner.
+- Look at the 44 saved charts in the notebook. The two in `images/` are copies of charts from it.
+- The printed tables and text output were removed from the published notebook along with the data tables, so the numbers in this README cannot be read off the notebook here.
+
+What you cannot do: rerun it. The Bloomberg file is licensed, is not in this repository, and the download link has been removed from the notebook.
+
+If you have the same data file:
+
+1. Environment: written and run in Google Colab. The Python version is not recorded in the published copy (the setup cell prints it when run). In Colab the setup cell pins `xgboost==2.1.4` and `shap==0.54.1`. Other packages imported: numpy, pandas, matplotlib, seaborn, scipy, scikit-learn and optuna. pandas also needs pyarrow to read the Parquet file.
+2. Put `20251109_Blg_Rsk_Factors.par` in the working folder. The setup cell skips the download when the file is already there.
+3. Leave `USE_DRIVE = False` and run all cells in order. The seed is fixed at 42.
+4. The notebook saves its intermediate files to a folder called `lrcm_artifacts/`. Slow steps are loaded from there on a second run instead of being computed again.
+
 ## AI use
 
 The notebook ends with the team's AI disclosure statement, as the course required. For my part, Claude was used to write and run the Part 1 code and to draft the written findings. I checked the results against the reference numbers and the printed output, as described in that statement.

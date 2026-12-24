@@ -31,7 +31,7 @@ Two Barra USE3 risk model files supplied by the instructor: December 2007 (10,21
 
 ## Results
 
-All numbers are printed in the notebook.
+All numbers are printed in the notebook. The copy in this repository keeps the charts but not the printed text output (see "How to reproduce").
 
 - 9,239 companies appear in both years. 975 of the 10,214 companies from 2007 are missing in 2008. The full outer join has 10,600 rows.
 - On all stocks, the six risk factors explain almost none of the 2008 price change (R-squared 0.007, n = 9,239). On the estimation universe only (1,801 stocks, 1,729 used in the fit), R-squared is 0.162 and all six coefficients are negative.
@@ -39,9 +39,41 @@ All numbers are printed in the notebook.
 - Every sector lost value in 2008. Consumer Services fell 52.15%, Energy 49.81%, Basic Materials 46.68%. Financials fell 38.95%, 9th of 14 sectors. The notebook notes this is affected by survivorship: firms that collapsed have no December 2008 price.
 - Early-warning flag (composite z above 1.5), checked in five random folds: between 0% and 66.67% of flagged companies fell more than 50%, on 3 to 12 flagged companies per fold. The samples are too small to say much.
 
+![Average 2008 price change by sector](images/sector_performance_2008.png)
+
+Average price change from December 2007 to December 2008 for each sector. All 14 bars are negative.
+
+![2007 leverage against systemic risk by sector](images/leverage_vs_systemic_risk_by_sector.png)
+
+Each sector's average 2007 leverage and systemic risk, coloured by its average 2008 price change. The worst sectors (dark red) are not the ones furthest right or highest up.
+
+![Composite z-score against 2008 price change](images/composite_z_vs_price_change.png)
+
+From my part: the composite risk z-score against the 2008 price change for every stock. There is no visible trend, and a few very large price changes stretch the y axis.
+
 ## Files
 
 - `sql_2008_crisis_risk_analysis.ipynb`: the team notebook with outputs.
+- `images/`: three charts copied from the notebook's saved outputs.
+
+## How to reproduce
+
+What you can check without the data:
+
+- Read the SQL and Python in the notebook. Every query is written out in the cells, including the CTE, view and subquery versions of the same calculation and the join examples.
+- Look at the 16 saved charts in the notebook.
+- The printed query results and tables were removed from the published notebook because they showed licensed data, so the numbers in this README cannot be read off the notebook here.
+
+What you cannot do: rerun it. The two Barra files are licensed and are not in this repository.
+
+If you have the same Barra USE3 files:
+
+1. Environment: the notebook was written and run in Google Colab. The Python version is not recorded in it. Packages imported: pandas, numpy, sqlalchemy, duckdb, statsmodels, matplotlib, seaborn, ipywidgets.
+2. The notebook reads `USE3L0712.RSK` and `USE3L0812.RSK` from `/content/`, the Colab upload folder. Upload them there, or change the two paths in the cell that loads them.
+3. Run all cells in order. The SQLite database `2008_crash.db` is created in the working folder by the notebook, so there is nothing else to set up.
+4. The dashboard at the end uses ipywidgets and only responds in a live session.
+
+The column names are explained in the Barra handbook the notebook links to: https://www.alacra.com/alacra/help/barra_handbook_US.pdf
 
 ## Skills
 

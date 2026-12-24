@@ -28,6 +28,24 @@ This is consistent with someone buying just inside the band, but six trades cann
 
 - `nyse_glitch_investigation.ipynb`: the notebook with outputs.
 
+The notebook has no charts. Its results are printed tables, so there is no `images/` folder for this project.
+
+## How to reproduce
+
+This one can be rerun end to end. All inputs are public or typed into the notebook.
+
+1. Environment: written in Google Colab. It has no Colab-only code, so it should also run in plain Jupyter (I have not tested that). The Python version is not recorded in the notebook. Packages imported: pandas and yfinance. pandas also needs openpyxl to read the Excel file.
+2. Open `nyse_glitch_investigation.ipynb` and run all cells. There are no files to download by hand.
+
+Where the data comes from (links as given in the notebook):
+
+- NYSE bust list: https://www.nyse.com/publicdocs/nyse/notifications/market-status/110000531402/Final_NYSE_Auctions.xlsx
+- UBER price history: https://finance.yahoo.com/quote/UBER/history/ (the notebook fetches it with `yfinance`)
+- Background article: https://www.reuters.com/markets/us/some-nyse-listed-stocks-briefly-halted-trading-after-market-open-2023-01-24/
+- The six UBER trade records are pasted into the notebook as text.
+
+What could differ: the rerun depends on the NYSE file still being at that address and on Yahoo Finance returning the same history. The saved outputs in the notebook show what I got.
+
 ## Skills
 
 pandas (reading Excel from a URL, parsing delimited text, boolean filtering), yfinance.

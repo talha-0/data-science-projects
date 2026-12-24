@@ -12,7 +12,13 @@ The notebooks were written and run in Google Colab and are saved with their char
 | [black-box-return-prediction](black-box-return-prediction/) | Data Science, Fall 2026 | Team of 4. Mine: Part 1 (data checks, outliers, target clipping, feature engineering) | Predict next-quarter stock returns from 25 years of risk factor data, explain the model with SHAP, and test a long/short strategy walk-forward. |
 | [nyse-glitch-investigation](nyse-glitch-investigation/) | Data Warehousing, Spring 2026 | Solo | Short pandas exercise on the trades cancelled after the NYSE opening fault of January 24, 2023. |
 
-## Tools used across the projects
+## How to use this repo
+
+- Start with a project's README. It has the question, who did which part, the results, a few charts, and a "How to reproduce" section.
+- Open the `.ipynb` file on GitHub or in Jupyter to read the code and the saved charts. Nothing needs to be installed just to read.
+- Two projects can be rerun because their data is public: [nyse-glitch-investigation](nyse-glitch-investigation/) runs as is, and [portfolio-semantic-search](portfolio-semantic-search/) needs your own MongoDB Atlas cluster.
+- The other three use licensed data and cannot be rerun from here. For those you can check the code, the saved charts, and for MAC3 the result files in `mac3-factor-imputation/results/`.
+- There is no shared environment file. Each project README lists the packages its notebook imports.
 
 Python, pandas, NumPy, scikit-learn, XGBoost, CatBoost, SHAP, Optuna, statsmodels, SQL (SQLite, DuckDB), MongoDB Atlas, BeautifulSoup, Selenium, sentence-transformers, Ollama, the Gemini API, matplotlib.
 
