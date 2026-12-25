@@ -1,5 +1,7 @@
 # Data science and data warehousing coursework
 
+Project page: https://talha-0.github.io/data-science-projects/
+
 Projects from two courses I took at Hofstra University with Prof. Tzer Hung Low: Data Warehousing (Spring 2026) and CSC 221 Data Science (Fall 2026). Most are team projects. Each project README says who did which part.
 
 The notebooks were written and run in Google Colab and are saved with their charts. Several use data that is licensed or was supplied by the instructor, so that data is not in this repository and those notebooks cannot be rerun from here. The results quoted in each README are taken from the saved outputs.
