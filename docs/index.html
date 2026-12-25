@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data science and data warehousing coursework</title>
+<meta name="description" content="Five projects from two courses at Hofstra University: stock return prediction, risk factor estimation, SQL on the 2008 crisis, semantic search and a small pandas exercise.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Data science and data warehousing coursework">
+<meta property="og:description" content="Five projects from two courses at Hofstra University: stock return prediction, risk factor estimation, SQL on the 2008 crisis, semantic search and a small pandas exercise.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://talha-0.github.io/data-science-projects/">
+<meta property="og:image" content="https://talha-0.github.io/data-science-projects/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Charts from the search project and the 2008 crisis project">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+<h1>Data science and data warehousing coursework</h1>
+<p>Projects from two courses I took at Hofstra University: Data Warehousing (Spring 2026) and Data Science (Fall 2026). Most are team projects, and I only claim the parts marked as mine. Each link goes to the project folder on GitHub, where the README has the question, the results and who did which part.</p>
+<h2>Projects</h2>
+<h3><a href="https://github.com/talha-0/data-science-projects/tree/main/black-box-return-prediction">Building the Black Box: predicting stock returns</a></h3>
+<p>Predict next-quarter stock returns from 25 years of risk factor data, explain the model with SHAP, and test a long/short strategy walk-forward.<br>Team of four. Mine: Part 1 (data checks, outliers, target clipping, feature engineering). <a href="black-box/">Read the project page</a>.</p>
+<h3><a href="https://github.com/talha-0/data-science-projects/tree/main/mac3-factor-imputation">Estimating missing risk factors for 2000 and 2007</a></h3>
+<p>Estimate 17 equity risk-factor exposures for the 2000 and 2007 market peaks from other fields, then test them against the crashes that followed.<br>Team of four. Mine: data preparation, EDA, validation framework, bonus.</p>
+<h3><a href="https://github.com/talha-0/data-science-projects/tree/main/sql-2008-crisis-risk-analysis">SQL analysis of the 2008 financial crisis</a></h3>
+<p>SQL analysis of 2007 and 2008 stock risk data: schema, joins, CTE vs view vs subquery, and a regression of 2008 losses on 2007 risk factors.<br>Team of four. Mine: complex queries, joins, dashboard.</p>
+<figure>
+<img src="media/sector_performance_2008.png" width="1189" height="590" alt="Bar chart of average 2008 price change by sector, all negative" loading="lazy">
+<figcaption>From the SQL project: average price change from December 2007 to December 2008. All 14 sectors lost value.</figcaption>
+</figure>
+<h3><a href="https://github.com/talha-0/data-science-projects/tree/main/portfolio-semantic-search">Semantic search over Russell 1000 companies</a></h3>
+<p>Collect text for 988 Russell 1000 companies, summarise it with a local LLM, compare embeddings, and build keyword, vector and hybrid search.<br>Team of four. Mine: the data collection pipeline and two extras.</p>
+<figure>
+<img src="media/search_precision_at_10.png" width="989" height="590" alt="Bar chart of mean precision at 10 for four search strategies" loading="lazy">
+<figcaption>From the search project: mean precision@10 over the test queries. Vector search scored best, 0.303 against 0.184 for plain keyword search.</figcaption>
+</figure>
+<h3><a href="https://github.com/talha-0/data-science-projects/tree/main/nyse-glitch-investigation">NYSE opening glitch</a></h3>
+<p>Short pandas exercise on the trades cancelled after the NYSE opening fault of January 24, 2023.<br>Solo.</p>
+<h2>How to reproduce</h2>
+<ul>
+<li>The NYSE exercise uses public inputs and can be rerun as is.</li>
+<li>The semantic search project uses public data too, but needs your own MongoDB Atlas cluster.</li>
+<li>The other three use licensed data that is not in the repo, so they cannot be rerun from there. You can still read the code and the saved charts.</li>
+</ul>
+<p>Each project README lists its packages, steps and data sources. The full list is in the <a href="https://github.com/talha-0/data-science-projects">repo README</a>.</p>
+<footer>Talha Khan, Hofstra University. <a href="https://github.com/talha-0/data-science-projects">Code on GitHub</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building the Black Box: predicting stock returns</title>
+<meta name="description" content="Two columns had a correlation of -0.96 that was not real. A team project on predicting next-quarter stock returns from 25 years of risk factor data.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:title" content="Building the Black Box: predicting stock returns">
+<meta property="og:description" content="Two columns had a correlation of -0.96 that was not real. A team project on predicting next-quarter stock returns from 25 years of risk factor data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://talha-0.github.io/data-science-projects/black-box/">
+<meta property="og:image" content="https://talha-0.github.io/data-science-projects/og-black-box.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Correlation heatmap with a false value of -0.96">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+<p><a href="../">All projects in this repo</a></p>
+<h1>Building the Black Box: predicting stock returns</h1>
+<p>Can a model predict next-quarter stock returns from risk factor data well enough to trade on, and can we explain what it learned? We used 170,902 stock-quarters of US data from 1999 to 2025. The signal was small, a simple linear model beat tuned XGBoost on rank correlation, and the edge faded in recent years. In my part, the main finding was a correlation of -0.96 that turned out to come from a handful of extreme values.</p>
+<p class="credit">This was the final project for CSC 221 Data Science at Hofstra University, Fall 2026, done by a team of four. My part was Parts 0 and 1: setup, data loading, feature analysis, the Total Return investigation, target clipping and feature engineering. My teammates did the model comparison and tuning, the feature importance and SHAP work, and the dashboard and walk-forward strategy.</p>
+<h2>My part</h2>
+<figure>
+<img src="../media/fake_correlation_heatmap.png" width="1000" height="900" alt="Correlation heatmap with a dark cell of -0.96 between last year beta and last year total return" loading="lazy">
+<figcaption>Pearson correlations between the extra features. The dark cell is the false -0.96 between last year's beta and last year's total return.</figcaption>
+</figure>
+<div class="table"><table>
+<tr><th>Pair of columns</th><th class="n">Pearson</th><th class="n">Rank (Spearman)</th></tr>
+<tr><td>Last year's beta and total return</td><td class="n">-0.96</td><td class="n">0.0003</td></tr>
+<tr><td>Momentum and last year's total return</td><td class="n">0.08</td><td class="n">0.79</td></tr>
+</table></div>
+<ul>
+<li><b>A correlation that was not real.</b> The -0.96 came from a handful of extreme values, including a return of 167,317%. The rank correlation was 0.0003.</li>
+<li><b>A real link the outliers were hiding.</b> Momentum and last year's total return showed 0.08, but the rank correlation was 0.79. One column was mostly a copy of the other, so we dropped it.</li>
+<li><b>Capping instead of deleting.</b> I capped extreme forward returns instead of removing rows. Kurtosis went from 124.7 to 1.9, no rows were deleted, and the 2008 crisis pattern stayed in the data.</li>
+<li><b>Leakage rules and features.</b> I applied the size mandate, built sector and industry features, and saved the clean dataset that the rest of the pipeline starts from.</li>
+</ul>
+<h2>Team result</h2>
+<ul>
+<li>Bayesian Ridge, a simple linear model, had a mean cross-validated R2 of 0.033. That is small, as expected for stock returns.</li>
+<li>In a walk-forward test over 103 quarters the model had not seen, it beat tuned XGBoost on rank correlation.</li>
+<li>Mean rank correlation was 0.033 before 2023 and 0.002 from 2023 onward.</li>
+</ul>
+<figure>
+<img src="../media/walk_forward.png" width="1390" height="990" alt="Walk-forward cumulative return lines on top and rank correlation per quarter below" loading="lazy">
+<figcaption>Walk-forward test. Top: cumulative return of the long/short strategy (blue), the baseline (red) and an equal-weight long-only benchmark (green). Bottom: rank correlation in each quarter.</figcaption>
+</figure>
+<h2>Why it matters outside class</h2>
+<p>One bad data point can create or hide a relationship. A mistyped price or a stock that jumps from pennies to dollars will move a Pearson correlation a long way, and a model trained on it learns the error. Checking the rank correlation and plotting the data catches it.</p>
+<h2>How to reproduce</h2>
+<p>The data is licensed Bloomberg risk factor data supplied by the instructor. It is not in the repo and I cannot link to it, so the notebook cannot be rerun from there. You can read the code and the 44 saved charts. If you have the same file, the steps are in the <a href="https://github.com/talha-0/data-science-projects/tree/main/black-box-return-prediction#how-to-reproduce">README</a>.</p>
+<ul><li>Code: <a href="https://github.com/talha-0/data-science-projects/tree/main/black-box-return-prediction">black-box-return-prediction on GitHub</a></li></ul>
+<h2>Limits</h2>
+<ul>
+<li>The signal is small and was close to zero from 2023 onward.</li>
+<li>In the walk-forward chart, the long-only benchmark ends above the long/short strategy.</li>
+<li>The printed tables were removed from the public notebook along with the licensed data, so the numbers here come from the README and cannot be read off the notebook.</li>
+</ul>
+<h2>AI use</h2>
+<p>For my part, Claude was used to write and run the Part 1 code and to draft the written findings. I checked the results against the reference numbers and the printed output. The notebook ends with the team's AI disclosure statement.</p>
+<footer>Talha Khan, Hofstra University. <a href="https://github.com/talha-0/data-science-projects">Code on GitHub</a></footer>
+</main>
+</body>
+</html>
